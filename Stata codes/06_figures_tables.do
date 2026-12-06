@@ -1,9 +1,9 @@
 /*
 FILE:     06_figures_tables.do
-PURPOSE:  Descriptive figures and summary statistics table for the write-up.
+PURPOSE:  Descriptive figures and the summary statistics table (paper Table 2).
 */
 
-do "00_setup.do"
+do "$root/do/00_setup.do"
 use "$output/ETH_working_tfp_new_index.dta", clear
 
 // Standardise region-name spellings (raw survey rounds use inconsistent
@@ -19,23 +19,22 @@ replace admin_1_name = "Harari" if admin_1_name == "HARAR"
 replace admin_1_name = "Dire Dawa" if inlist(admin_1_name, "DIRE DAWA", "Diredwa")
 
 //-------------------------------------------------------------------------
-
 // Summary statistics table
 cap ssc install estout
 estpost summarize harvest_value_USD harvest_kg ///
     total_labor_days plot_area ///
     seed_value_USD inorganic_fertilizer_value_USD ///
-    tfp_lp soil_index_std sq1_ord sq3_ord sq7_ord ///
+    tfp_lp sq1_ord sq3_ord sq7_ord soil_index_std ///
     hh_size hh_primary_education hh_asset_index ///
-    irrigated improved, detail
+    irrigated dist_market nonfarm_enterprise ///
+    drought_shock rain_shock flood_shock crop_shock, detail
 
 esttab using "$output/summary_stats.rtf", ///
-    cells("mean(fmt(3)) sd(fmt(3)) min(fmt(3)) max(fmt(3)) count(fmt(0))") ///
+    cells("count(fmt(0)) mean(fmt(3)) sd(fmt(3)) min(fmt(3)) max(fmt(3))") ///
     nomtitle nonumber label replace
 
 //-------------------------------------------------------------------------
-
-// Figures 
+// Figures
 histogram tfp_lp, normal ///
     title("Distribution of Farm TFP") ///
     xtitle("Log TFP (Levinsohn-Petrin)") ytitle("Density") ///

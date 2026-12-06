@@ -1,0 +1,10 @@
+# Data are not redistributed (World Bank microdata terms of use)
+*.dta
+input_data/
+temp_data/
+# Stata and OS clutter
+*.smcl
+*.log
+*.gph
+.DS_Store
+Thumbs.db

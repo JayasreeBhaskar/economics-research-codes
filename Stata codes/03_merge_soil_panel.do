@@ -2,16 +2,17 @@
 FILE:     03_merge_soil_panel.do
 PURPOSE:  Merge the soil-quality panel (01_soil_index_construction.do) into
           the household-wave working file with TFP estimates
-          (ETH_working_tfp.dta, built in 02_construct_tfp.do), producing the
+          (ETH_working_tfp.dta, from 02_construct_tfp.do), producing the
           analysis-ready dataset used by 04-06.
 */
 
-do "00_setup.do"
+do "$root/do/00_setup.do"
 
 use "$output/ETH_working_tfp.dta", clear
+isid hh_id_obs wave, missok      // see note in 02: two rows have no hh_id_obs
 
-// m:1 merge: multiple plots per household can share the same household-level
-// soil-quality reading in a given wave
+// m:1 merge: the working file is one row per hh_id_obs-wave, the soil panel one
+// row per hh_id_merge-wave
 merge m:1 hh_id_merge wave using "$temp/soil_panel_ordinal.dta", ///
     keep(master match) nogen
 
